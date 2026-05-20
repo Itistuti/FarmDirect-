@@ -36,7 +36,7 @@ public final class AuthService {
         }
         validateEmail(cleanEmail);
         if (cleanPassword.length() < MIN_PASSWORD_LENGTH) {
-            throw new IllegalArgumentException("Password must be at least " + MIN_PASSWORD_LENGTH + " characters long.");
+            throw new IllegalArgumentException("invalid password");
         }
         if (userRepository.existsByEmail(User.normalizeEmail(cleanEmail))) {
             throw new IllegalArgumentException("An account with that email already exists. Please use a different email or try logging in.");

@@ -171,11 +171,6 @@
                 return false;
             }
 
-            if (password.length < 8) {
-                showPopupError('Password must be at least 8 characters long.');
-                return false;
-            }
-
             // Submit via AJAX to show the welcome back success popup!
             fetch('api/auth/login', {
                 method: 'POST',
