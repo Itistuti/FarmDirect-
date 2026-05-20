@@ -30,41 +30,44 @@
         }
 
         .header-actions input[type="text"] {
-            padding: 8px 12px;
-            border: 1px solid #ccc;
-            border-radius: 20px;
+            padding: 10px 14px;
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
             font-size: 14px;
             outline: none;
             width: 250px;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            transition: all 0.3s ease;
+            background: var(--color-surface-alt);
         }
 
         .header-actions input[type="text"]:focus {
-            border-color: #1bcc4b;
-            box-shadow: 0 0 0 2px rgba(27, 204, 75, 0.2);
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(127, 176, 105, 0.15);
+            background: var(--color-surface);
         }
 
         .btn-icon {
             background: transparent;
             border: none;
-            color: #333;
+            color: var(--color-ink);
             font-weight: 600;
             cursor: pointer;
-            padding: 8px 16px;
+            padding: 10px 16px;
             border-radius: 20px;
-            transition: background 0.2s;
+            transition: all 0.3s ease;
             position: relative;
         }
 
         .btn-icon:hover {
-            background: #f0f0f0;
+            background: var(--color-surface-alt);
+            transform: translateY(-1px);
         }
 
         .badge-count {
             position: absolute;
             top: -2px;
             right: 0px;
-            background: #dc3545;
+            background: var(--color-warm);
             color: white;
             font-size: 10px;
             padding: 2px 6px;
@@ -86,20 +89,23 @@
         }
 
         .sidebar-categories {
-            background: #f9f9f9;
-            border: 1px solid #e0e0e0;
-            border-radius: 8px;
-            padding: 16px;
+            background: var(--color-surface-alt);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 18px;
             height: fit-content;
             position: sticky;
             top: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
         }
 
         .sidebar-categories h3 {
-            font-size: 16px;
-            margin-bottom: 12px;
-            border-bottom: 2px solid #1bcc4b;
-            padding-bottom: 8px;
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            border-bottom: 3px solid var(--color-primary);
+            padding-bottom: 10px;
+            letter-spacing: -0.3px;
         }
 
         .category-list {
@@ -113,20 +119,26 @@
 
         .category-list li {
             cursor: pointer;
-            padding: 8px;
-            border-radius: 4px;
-            transition: background 0.2s, color 0.2s;
+            padding: 10px 12px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
             font-size: 14px;
+            font-weight: 500;
+            border-left: 3px solid transparent;
         }
 
         .category-list li:hover {
-            background: #e0f8e6;
+            background: rgba(127, 176, 105, 0.15);
+            border-left-color: #7FB069;
+            transform: translateX(4px);
         }
 
         .category-list li.active {
-            background: #1bcc4b;
-            color: white;
-            font-weight: bold;
+            background: var(--color-primary);
+            color: var(--color-offwhite);
+            font-weight: 700;
+            border-left-color: #7FB069;
+            box-shadow: 0 2px 6px rgba(85, 107, 47, 0.2);
         }
 
         .products-grid {
@@ -136,36 +148,38 @@
         }
 
         .product-card {
-            background: white;
-            border: 1px solid #e0e0e0;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
             border-radius: 12px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
         }
 
         .product-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(85, 107, 47, 0.15);
+            border-color: #7FB069;
         }
 
         .product-image-placeholder {
             height: 140px;
-            background: linear-gradient(135deg, #1bcc4b22 0%, #1ba33944 100%);
+            background: linear-gradient(135deg, rgba(127, 176, 105, 0.2) 0%, rgba(122, 82, 48, 0.2) 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 32px;
-            color: #1bcc4b;
+            color: var(--color-primary);
         }
 
         .category-initial {
             width: 64px;
             height: 64px;
             border-radius: 50%;
-            background: rgba(27, 204, 75, 0.2);
-            border: 2px solid #1bcc4b;
+            background: rgba(127, 176, 105, 0.2);
+            border: 2px solid var(--color-primary);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -179,14 +193,14 @@
             height: 72px;
             margin: 0 auto 16px;
             border-radius: 50%;
-            background: #e8f5e9;
-            border: 2px solid #1bcc4b;
+            background: rgba(127, 176, 105, 0.2);
+            border: 2px solid var(--color-primary);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 14px;
             font-weight: 700;
-            color: #166534;
+            color: var(--color-forest);
         }
 
         .product-details {
@@ -197,39 +211,43 @@
         }
 
         .product-details h4 {
-            margin: 0 0 8px 0;
+            margin: 0 0 10px 0;
             font-size: 18px;
+            font-weight: 700;
+            color: var(--color-ink);
+            letter-spacing: -0.2px;
         }
 
         .product-category {
             font-size: 12px;
-            color: #666;
-            background: #f0f0f0;
-            padding: 2px 8px;
-            border-radius: 12px;
+            color: var(--color-muted);
+            background: linear-gradient(135deg, rgba(127, 176, 105, 0.15) 0%, rgba(122, 82, 48, 0.1) 100%);
+            padding: 3px 10px;
+            border-radius: 14px;
             align-self: flex-start;
             margin-bottom: 8px;
+            font-weight: 500;
         }
 
         .product-price {
             font-size: 20px;
             font-weight: bold;
-            color: #1bcc4b;
+            color: var(--color-primary);
             margin: 8px 0;
         }
 
         .farmer-info {
             font-size: 12px;
-            color: #555;
+            color: var(--color-muted);
             margin-top: auto;
             padding-top: 12px;
-            border-top: 1px dashed #eee;
+            border-top: 1px dashed var(--color-border);
             cursor: pointer;
             transition: color 0.2s;
         }
-        
+
         .farmer-info:hover {
-            color: #1bcc4b;
+            color: var(--color-primary);
             text-decoration: underline;
         }
 
@@ -238,31 +256,35 @@
         }
 
         .btn-add-cart {
-            background: #1bcc4b;
-            color: white;
+            background: var(--color-primary);
+            color: var(--color-offwhite);
             border: none;
-            padding: 10px;
-            border-radius: 6px;
-            font-weight: bold;
+            padding: 11px;
+            border-radius: 8px;
+            font-weight: 700;
             cursor: pointer;
             margin-top: 12px;
-            transition: background 0.2s;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 6px rgba(85, 107, 47, 0.15);
         }
 
         .btn-add-cart:hover {
-            background: #15a339;
+            background: #3F5122;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(85, 107, 47, 0.25);
         }
 
         .btn-add-cart:disabled {
-            background: #ccc;
+            background: #CFC7BC;
             cursor: not-allowed;
+            box-shadow: none;
         }
 
         /* Modals */
         .modal-overlay {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0,0,0,0.5);
+            background: rgba(85, 107, 47, 0.45);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -278,16 +300,17 @@
         }
 
         .modal-content {
-            background: white;
-            border-radius: 12px;
-            padding: 24px;
+            background: var(--color-surface);
+            border-radius: 16px;
+            padding: 28px;
             width: 100%;
             max-width: 600px;
             max-height: 80vh;
             overflow-y: auto;
             position: relative;
             transform: translateY(20px);
-            transition: transform 0.3s;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
         }
 
         .modal-overlay.active .modal-content {
@@ -302,11 +325,11 @@
             border: none;
             font-size: 24px;
             cursor: pointer;
-            color: #666;
+            color: var(--color-muted);
         }
 
         .modal-close:hover {
-            color: #000;
+            color: var(--color-ink);
         }
 
         .cart-item, .order-item {
@@ -315,17 +338,17 @@
             gap: 12px;
             align-items: center;
             padding: 12px 0;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid var(--color-border);
         }
 
         .cart-item h5, .order-item h5 {
             margin: 0;
             font-size: 16px;
         }
-        
+
         .cart-item .farmer-name, .order-item .farmer-name {
             font-size: 12px;
-            color: #666;
+            color: var(--color-muted);
         }
 
         .cart-total {
@@ -333,29 +356,33 @@
             font-size: 20px;
             font-weight: bold;
             margin-top: 16px;
-            color: #333;
+            color: var(--color-ink);
         }
 
         .btn-checkout {
             width: 100%;
-            background: #1bcc4b;
-            color: white;
-            padding: 12px;
+            background: var(--color-primary);
+            color: var(--color-offwhite);
+            padding: 13px;
             border: none;
-            border-radius: 6px;
+            border-radius: 8px;
             font-size: 16px;
-            font-weight: bold;
+            font-weight: 700;
             cursor: pointer;
             margin-top: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(85, 107, 47, 0.2);
         }
 
         .btn-checkout:hover {
-            background: #15a339;
+            background: #3F5122;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(85, 107, 47, 0.3);
         }
-        
+
         .btn-remove {
-            background: #ff4d4d;
-            color: white;
+            background: var(--color-warm);
+            color: var(--color-offwhite);
             border: none;
             padding: 4px 8px;
             border-radius: 4px;
@@ -370,20 +397,28 @@
         }
 
         .orders-tab {
-            background: #f5f5f5;
-            border: 1px solid #ddd;
-            color: #333;
-            font-weight: 600;
-            padding: 8px 12px;
+            background: var(--color-surface-alt);
+            border: 1px solid var(--color-border);
+            color: var(--color-ink);
+            font-weight: 700;
+            padding: 10px 14px;
             border-radius: 8px;
             cursor: pointer;
             width: auto;
+            transition: all 0.3s ease;
+        }
+
+        .orders-tab:hover {
+            background: rgba(127, 176, 105, 0.1);
+            border-color: #7FB069;
         }
 
         .orders-tab.active {
-            background: #1bcc4b;
-            color: white;
-            border-color: #1bcc4b;
+            background: var(--color-primary);
+            color: var(--color-offwhite);
+            border-color: var(--color-primary);
+            box-shadow: 0 4px 12px rgba(85, 107, 47, 0.2);
+            transform: translateY(-1px);
         }
     </style>
 </head>

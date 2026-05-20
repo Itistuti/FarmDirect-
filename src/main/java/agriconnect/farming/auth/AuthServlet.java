@@ -47,11 +47,15 @@ public class AuthServlet extends HttpServlet {
 
         try {
             Role userRole = Role.from(role);
-            authService.register(fullName, email, password, userRole, location, phone);
-            setFlash(req, "success", "Account created");
+            User newUser = authService.register(fullName, email, password, userRole, location, phone);
+            String roleDisplay = userRole == Role.FARMER ? "Farmer" : "Customer";
+            setFlash(req, "success", "Congratulations! You have successfully registered as a " + roleDisplay + ". Redirecting to login...");
             redirect(req, resp, "/login.jsp");
         } catch (IllegalArgumentException ex) {
             setFlash(req, "error", ex.getMessage());
+            redirect(req, resp, "/signup.jsp");
+        } catch (IllegalStateException ex) {
+            setFlash(req, "error", "Unable to create an account right now. Please try again later.");
             redirect(req, resp, "/signup.jsp");
         }
     }
@@ -62,10 +66,37 @@ public class AuthServlet extends HttpServlet {
 
         try {
             User user = authService.authenticate(email, password);
-            establishSession(req, user);
+            establishSession(req, resp, user);
+
+            String accept = req.getHeader("Accept");
+            if (accept != null && accept.contains("application/json")) {
+                resp.setContentType("application/json;charset=UTF-8");
+                resp.setStatus(HttpServletResponse.SC_OK);
+                resp.getWriter().write("{\"success\":true,\"redirect\":\"" + req.getContextPath() + postAuthRedirect(user) + "\"}");
+                return;
+            }
+
             redirect(req, resp, postAuthRedirect(user));
         } catch (IllegalArgumentException ex) {
-            setFlash(req, "error", ex.getMessage());
+            String errorMsg = ex.getMessage() != null ? ex.getMessage() : "Invalid credentials";
+            String accept = req.getHeader("Accept");
+            if (accept != null && accept.contains("application/json")) {
+                resp.setContentType("application/json;charset=UTF-8");
+                resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                resp.getWriter().write("{\"success\":false,\"error\":\"" + errorMsg.replace("\"", "\\\"") + "\"}");
+                return;
+            }
+            setFlash(req, "error", errorMsg);
+            redirect(req, resp, "/login.jsp");
+        } catch (IllegalStateException ex) {
+            String accept = req.getHeader("Accept");
+            if (accept != null && accept.contains("application/json")) {
+                resp.setContentType("application/json;charset=UTF-8");
+                resp.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+                resp.getWriter().write("{\"success\":false,\"error\":\"Unable to sign you in right now\"}");
+                return;
+            }
+            setFlash(req, "error", "Unable to sign you in right now");
             redirect(req, resp, "/login.jsp");
         }
     }
@@ -84,6 +115,7 @@ public class AuthServlet extends HttpServlet {
         if (session != null) {
             session.invalidate();
         }
+        SessionCookieSupport.expireSessionCookie(req, resp);
         setFlash(req, "success", "You have been logged out");
         redirect(req, resp, "/login.jsp");
     }
@@ -108,14 +140,17 @@ public class AuthServlet extends HttpServlet {
         resp.getWriter().write(JsonSupport.authJson(user));
     }
 
-    private void establishSession(HttpServletRequest request, User user) {
+    private void establishSession(HttpServletRequest request, HttpServletResponse response, User user) {
         HttpSession session = request.getSession(true);
+        session.setMaxInactiveInterval(30 * 60);
+        request.changeSessionId();
         session.setAttribute(SessionKeys.USER_ID, user.getId().toString());
         session.setAttribute(SessionKeys.USER_NAME, user.getFullName());
         session.setAttribute(SessionKeys.USER_EMAIL, user.getEmail());
         session.setAttribute(SessionKeys.USER_ROLE, user.getRole().name());
         session.setAttribute(SessionKeys.USER_LOCATION, user.getLocation());
         session.setAttribute(SessionKeys.USER_PHONE, user.getPhone());
+        SessionCookieSupport.attachSessionCookie(request, response, session.getId());
     }
 
     private User currentUser(HttpServletRequest request) {

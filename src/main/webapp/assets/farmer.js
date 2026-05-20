@@ -101,7 +101,7 @@ function updateProduct(productId, productData) {
 }
 
 function deleteProduct(productId) {
-    if (confirm('Are you sure you want to delete this product?')) {
+    showConfirmModal('are you sure you want o delete the product', () => {
         fetch('api/farmer/products/' + productId, {
             method: 'DELETE',
             headers: {
@@ -123,7 +123,45 @@ function deleteProduct(productId) {
                 console.error('Error:', error);
                 showFlash('Error deleting product: ' + error.message, 'error');
             });
-    }
+    });
+}
+
+function showConfirmModal(message, onConfirm) {
+    const overlay = document.createElement('div');
+    overlay.className = 'modal-overlay-bg';
+    overlay.id = 'confirm-overlay';
+
+    const popup = document.createElement('div');
+    popup.className = 'modal-popup error';
+    popup.id = 'confirm-modal';
+    popup.innerHTML = `
+        <h2>Delete Product</h2>
+        <p>${escapeHtml(message)}</p>
+        <div style="display: flex; gap: 12px; margin-top: 24px;">
+            <button id="modal-cancel-btn" class="btn-edit" style="margin-top: 0; min-width: auto; flex: 1; padding: 10px 16px;">Cancel</button>
+            <button id="modal-confirm-btn" class="btn-delete" style="margin-top: 0; min-width: auto; flex: 1; padding: 10px 16px;">Delete</button>
+        </div>
+    `;
+
+    document.body.appendChild(overlay);
+    document.body.appendChild(popup);
+
+    const close = () => {
+        overlay.remove();
+        popup.remove();
+    };
+
+    overlay.onclick = (e) => {
+        if (e.target === overlay) {
+            close();
+        }
+    };
+
+    popup.querySelector('#modal-cancel-btn').onclick = close;
+    popup.querySelector('#modal-confirm-btn').onclick = () => {
+        close();
+        onConfirm();
+    };
 }
 
 function editProduct(productId) {
