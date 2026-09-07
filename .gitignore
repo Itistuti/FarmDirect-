@@ -58,4 +58,7 @@ logs/
 .env.local
 .env.*.local
 
+### Local database configuration ###
+/src/main/java/agriconnect/farming/util/DBConnection.java
+
 ### Dependencies ###
